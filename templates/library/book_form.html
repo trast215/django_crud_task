@@ -1,0 +1,17 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>{% if is_new %}Добавить книгу{% else %}Редактировать книгу{% endif %}</title>
+  </head>
+  <body>
+    <h1>{% if is_new %}Добавить новую книгу{% else %}Редактировать книгу{% endif %}</h1>
+    <form method="post" action="">
+      {% csrf_token %}
+      {{ form.as_p }}
+  <p>Введите жанры через запятую в поле "Жанры" и соавторов через запятую в поле "Соавторы".</p>
+      <button type="submit">Сохранить</button>
+    </form>
+    <p><a href="/books/">Назад</a></p>
+  </body>
+</html>
